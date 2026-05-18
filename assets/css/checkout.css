@@ -1,0 +1,33 @@
+.bos-partial-checkout {
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-left: 4px solid #155e75;
+	border-radius: 8px;
+	margin: 0 0 18px;
+	padding: 14px 16px;
+}
+
+.bos-partial-checkout strong {
+	color: #111827;
+	display: block;
+	font-size: 15px;
+	margin-bottom: 10px;
+}
+
+.bos-partial-checkout table {
+	border-collapse: collapse;
+	margin: 0;
+	width: 100%;
+}
+
+.bos-partial-checkout th,
+.bos-partial-checkout td {
+	border-top: 1px solid #e5e7eb;
+	padding: 8px 0;
+	text-align: left;
+}
+
+.bos-partial-checkout td {
+	font-weight: 700;
+	text-align: right;
+}

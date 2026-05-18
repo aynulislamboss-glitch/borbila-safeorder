@@ -1,0 +1,42 @@
+name: Build Plugin Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build plugin ZIP
+        run: |
+          PLUGIN_SLUG="borbila-safeorder"
+          ZIP_NAME="${PLUGIN_SLUG}.zip"
+
+          rm -rf build "${ZIP_NAME}"
+          mkdir -p "build/${PLUGIN_SLUG}"
+
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='build' \
+            --exclude='.DS_Store' \
+            --exclude='*.zip' \
+            ./ "build/${PLUGIN_SLUG}/"
+
+          cd build
+          zip -r "../${ZIP_NAME}" "${PLUGIN_SLUG}"
+
+      - name: Publish GitHub release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: borbila-safeorder.zip
+          generate_release_notes: true
