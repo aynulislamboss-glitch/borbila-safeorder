@@ -24,15 +24,11 @@ define( 'BOS_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 define( 'BOS_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BOS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'BOS_WP_TESTED_UP_TO', '6.8' );
-define( 'BOS_GITHUB_OWNER', 'aynulislamboss-glitch' );
-define( 'BOS_GITHUB_REPO', 'borbila-safeorder' );
-define( 'BOS_GITHUB_ASSET', 'borbila-safeorder.zip' );
 
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-activator.php';
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-logger.php';
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-fraud.php';
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-settings.php';
-require_once BOS_PLUGIN_PATH . 'includes/class-bsp-github-updater.php';
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-cart-snapshot.php';
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-incomplete-orders.php';
 require_once BOS_PLUGIN_PATH . 'includes/class-bos-partial-payment.php';
@@ -74,21 +70,6 @@ require_once BOS_PLUGIN_PATH . 'includes/class-bos-order-metabox.php';
 register_activation_hook( __FILE__, array( 'BOS_Activator', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'BOS_Activator', 'deactivate' ) );
 add_filter( 'cron_schedules', array( 'BOS_Activator', 'add_cron_schedules' ) );
-
-/**
- * Registers the GitHub updater independently of WooCommerce availability.
- *
- * @return void
- */
-function bos_register_github_updater() {
-	static $updater = null;
-
-	if ( null === $updater ) {
-		$updater = new BSP_GitHub_Updater();
-		$updater->init();
-	}
-}
-add_action( 'plugins_loaded', 'bos_register_github_updater', 5 );
 
 add_action(
 	'before_woocommerce_init',
